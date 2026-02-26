@@ -1,0 +1,56 @@
+local Fluent = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+
+local Window = Fluent:CreateWindow({
+    Title = "Superior Hub | Echo por Jorge y Gemini",
+    SubTitle = "Versión PREMIUM",
+    TabWidth = 160,
+    Size = UDim2.fromOffset(580, 460),
+    Acrylic = true,
+    Theme = "Dark",
+    MinimizeKey = Enum.KeyCode.LeftControl
+})
+
+-- NOTIFICACIÓN PRO
+Fluent:Notify({
+    Title = "Verificación Pro",
+    Content = "¿Eres pro? Si confirmas, entras al script oficial de Jorge.",
+    Duration = 10
+})
+
+local Tabs = {
+    Main = Window:AddTab({ Title = "Auto Farm 🔥", Icon = "home" }),
+    Sea = Window:AddTab({ Title = "Eventos Marinos 🌊", Icon = "waves" }),
+    PvP = Window:AddTab({ Title = "PvP Modo Dios ⚔️", Icon = "sword" }),
+    Settings = Window:AddTab({ Title = "Ajustes ⚙️", Icon = "settings" })
+}
+
+-- 1. AUTO FARM
+Tabs.Main:AddToggle("AutoFarm", {Title = "Auto Farm Level (Seguro)", Default = false})
+Tabs.Main:AddSlider("PunchSpeed", {
+    Title = "Velocidad de Ataque",
+    Default = 150,
+    Min = 1,
+    Max = 500,
+    Rounding = 1,
+    Callback = function(Value) _G.AttackSpeed = Value end
+})
+
+-- 2. EVENTOS
+Tabs.Sea:AddToggle("Mirage", {Title = "Auto Detectar Isla Mirage", Default = false})
+Tabs.Sea:AddToggle("Kitsune", {Title = "Auto Recoger Almas Kitsune", Default = false})
+
+-- 3. PVP
+Tabs.PvP:AddButton({
+    Title = "Expandir Hitbox (Enemigos Gigantes)",
+    Callback = function()
+        for _, v in pairs(game.Players:GetPlayers()) do
+            if v ~= game.Players.LocalPlayer and v.Character then
+                v.Character.HumanoidRootPart.Size = Vector3.new(25, 25, 25)
+                v.Character.HumanoidRootPart.Transparency = 0.8
+            end
+        end
+        Fluent:Notify({Title = "PvP", Content = "Hitbox activado por Jorge", Duration = 3})
+    end
+})
+
+Window:SelectTab(1)
